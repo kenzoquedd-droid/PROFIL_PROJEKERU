@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>ERUTD M THALIF · animasi multi arah (kiri, kanan, atas, bawah)</title>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #121f2f; 
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #1e2b3c;
+    }
+
+    /* SLIDER CONTAINER */
+    .slider-container {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+      border-radius: 3rem;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.3);
+      background: rgba(20, 30, 40, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .slides-wrapper {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.15, 1);
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Background untuk slide 1,3,5 (default) */
+    #slide1 .container-split,
+    #slide3 .container-split,
+    #slide5 .container-split {
+      background: linear-gradient(125deg, #0d1826 0%, #1c3550 40%, #2c4b6f 80%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Background SLIDE 2 - PUTIH */
+    #slide2 .container-split {
+      background: #ffffff;
+      position: relative;
+    }
+    
+    /* Background SLIDE 4 - BERBEDA (gradien hangat) */
+    #slide4 .container-split {
+      background: linear-gradient(135deg, #2d1b3a 0%, #4a2b4f 30%, #6d3b5a 70%, #8b4c6b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Background SLIDE 6 - BERBEDA (gradien futuristik) */
+    #slide6 .container-split {
+      background: linear-gradient(145deg, #0a1f2e 0%, #1c3b4f 30%, #2d4f6a 70%, #1e4d5a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Background SLIDE 7 - BACKGROUND GAMBAR COFFEE */
+    #slide7 .container-split {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    /* Background SLIDE 8 - BACKGROUND GAMBAR TEKNOLOGI */
+    #slide8 .container-split {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    /* Background SLIDE 9 - BACKGROUND GAMBAR ALAM */
+    #slide9 .container-split {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    /* Background SLIDE 10 - BACKGROUND GAMBAR KOTA */
+    #slide10 .container-split {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* SLIDE 11 KONTAK & SOSMED (background premium) */
+    #slide11 .container-split {
+      background: linear-gradient(145deg, #0b202f, #1b3b4f, #2c5470);
+      position: relative;
+      overflow: hidden;
+    }
+    #slide11 .container-split::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,215,100,0.2) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 70%, rgba(100,200,255,0.2) 0%, transparent 45%),
+                  repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* Overlay untuk slide dengan background gambar */
+    #slide7 .container-split::after,
+    #slide8 .container-split::after,
+    #slide9 .container-split::after,
+    #slide10 .container-split::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 1;
+    }
+    
+    /* Efek 3D untuk slide 1 */
+    #slide1 .container-split::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 70%, rgba(200,230,255,0.35) 0%, transparent 45%),
+                  repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 0;
+      animation: flowBackground 16s linear infinite;
+    }
+    
+    /* Efek 3D untuk slide 3,5 */
+    #slide3 .container-split::before,
+    #slide5 .container-split::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 70%, rgba(200,230,255,0.35) 0%, transparent 45%),
+                  repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* Efek 3D khusus SLIDE 4 */
+    #slide4 .container-split::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 20%, rgba(255, 215, 200, 0.25) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(255, 200, 220, 0.2) 0%, transparent 40%),
+                  repeating-linear-gradient(120deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 4px, transparent 4px, transparent 12px);
+      pointer-events: none;
+      z-index: 0;
+      animation: softGlow 10s ease-in-out infinite;
+    }
+    
+    /* Efek 3D khusus SLIDE 6 */
+    #slide6 .container-split::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(100, 200, 255, 0.25) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(150, 100, 255, 0.2) 0%, transparent 45%),
+                  repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 3px, transparent 3px, transparent 15px);
+      pointer-events: none;
+      z-index: 0;
+      animation: techPulse 8s ease-in-out infinite;
+    }
+    
+    @keyframes flowBackground {
+      0% { background-position: 0% 0%; transform: scale(1); }
+      50% { background-position: 100% 100%; transform: scale(1.02); }
+      100% { background-position: 200% 200%; transform: scale(1); }
+    }
+    
+    @keyframes softGlow {
+      0% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.02); }
+      100% { opacity: 0.4; transform: scale(1); }
+    }
+    
+    @keyframes techPulse {
+      0% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.7; transform: scale(1.03) rotate(1deg); }
+      100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+    }
+
+    .container-split {
+      display: flex;
+      flex: 1;
+      width: 100%;
+    }
+
+    .left-panel {
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5rem 3rem 2.5rem 3.5rem;
+      background: transparent;
+      z-index: 2;
+    }
+
+    .right-panel {
+      flex: 1 1 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: transparent;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== ANIMASI MULTI ARAH (KIRI, KANAN, ATAS, BAWAH) ===== */
+    /* Setiap elemen dalam panel akan dianimasi dengan arah berbeda berdasarkan slide */
+    .left-panel > *,
+    .right-panel > * {
+      opacity: 0;
+      animation: var(--anim, fadeInUp) 0.6s ease-out forwards;
+    }
+
+    /* Variasi arah per slide */
+    #slide1 .left-panel > * { --anim: slideInLeft; }
+    #slide1 .right-panel > * { --anim: slideInRight; }
+
+    #slide2 .left-panel > * { --anim: slideInUp; }
+    #slide2 .right-panel > * { --anim: slideInDown; }
+
+    #slide3 .left-panel > * { --anim: slideInRight; }
+    #slide3 .right-panel > * { --anim: slideInLeft; }
+
+    #slide4 .left-panel > * { --anim: slideInDown; }
+    #slide4 .right-panel > * { --anim: slideInUp; }
+
+    #slide5 .left-panel > * { --anim: slideInLeft; }
+    #slide5 .right-panel > * { --anim: slideInRight; }
+
+    #slide6 .left-panel > * { --anim: slideInUp; }
+    #slide6 .right-panel > * { --anim: slideInDown; }
+
+    #slide7 .left-panel > * { --anim: slideInRight; }
+    #slide7 .right-panel > * { --anim: slideInLeft; }
+
+    #slide8 .left-panel > * { --anim: slideInDown; }
+    #slide8 .right-panel > * { --anim: slideInUp; }
+
+    #slide9 .left-panel > * { --anim: slideInLeft; }
+    #slide9 .right-panel > * { --anim: slideInRight; }
+
+    #slide10 .left-panel > * { --anim: slideInUp; }
+    #slide10 .right-panel > * { --anim: slideInDown; }
+
+    #slide11 .left-panel > * { --anim: slideInRight; }
+    #slide11 .right-panel > * { --anim: slideInLeft; }
+
+    /* Definisi keyframes untuk semua arah */
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* delay berjenjang biar smooth */
+    .left-panel > *:nth-child(1) { animation-delay: 0.1s; }
+    .left-panel > *:nth-child(2) { animation-delay: 0.2s; }
+    .left-panel > *:nth-child(3) { animation-delay: 0.3s; }
+    .left-panel > *:nth-child(4) { animation-delay: 0.4s; }
+    .left-panel > *:nth-child(5) { animation-delay: 0.5s; }
+    .left-panel > *:nth-child(6) { animation-delay: 0.6s; }
+    .left-panel > *:nth-child(7) { animation-delay: 0.7s; }
+    .left-panel > *:nth-child(8) { animation-delay: 0.8s; }
+
+    .right-panel > *:nth-child(1) { animation-delay: 0.15s; }
+    .right-panel > *:nth-child(2) { animation-delay: 0.25s; }
+    .right-panel > *:nth-child(3) { animation-delay: 0.35s; }
+    .right-panel > *:nth-child(4) { animation-delay: 0.45s; }
+    .right-panel > *:nth-child(5) { animation-delay: 0.55s; }
+    .right-panel > *:nth-child(6) { animation-delay: 0.65s; }
+
+    /* pengecualian untuk wrapper / grid biar anaknya tetap kena anim */
+    .left-panel .about-content,
+    .left-panel .projects-content,
+    .left-panel .photo-content,
+    .left-panel .music-content,
+    .left-panel .projects-common-content,
+    .right-panel .profile-logo-wrapper,
+    .right-panel .campus-square-wrapper,
+    .right-panel .clock-calendar-wrapper,
+    .right-panel .unique-objects-wrapper,
+    .left-panel .contact-content {
+      animation: none !important; opacity: 1 !important; transform: none !important;
+    }
+
+    .left-panel .about-content > *,
+    .left-panel .projects-content > *,
+    .left-panel .photo-content > *,
+    .left-panel .music-content > *,
+    .left-panel .projects-common-content > *,
+    .right-panel .profile-logo-wrapper > *,
+    .right-panel .campus-square-wrapper > *,
+    .right-panel .clock-calendar-wrapper > *,
+    .right-panel .unique-objects-wrapper > *,
+    .left-panel .contact-content > * {
+      opacity: 0;
+      animation: var(--anim, slideInLeft) 0.5s ease-out forwards;
+    }
+
+    .right-panel .profile-logo-wrapper > *,
+    .right-panel .campus-square-wrapper > *,
+    .right-panel .clock-calendar-wrapper > *,
+    .right-panel .unique-objects-wrapper > * {
+      --anim: slideInRight;
+    }
+
+    /* Delay internal untuk konten kompleks */
+    .about-content .section-title { animation-delay: 0.15s; }
+    .about-content .bio-grid { animation-delay: 0.25s; }
+    .about-content .description-box { animation-delay: 0.35s; }
+    .about-content .signature { animation-delay: 0.45s; }
+
+    .projects-content .section-title { animation-delay: 0.1s; }
+    .projects-content .project-grid { animation-delay: 0.2s; }
+
+    .photo-content .section-title { animation-delay: 0.1s; }
+    .photo-content .photo-grid { animation-delay: 0.2s; }
+
+    .music-content .section-title { animation-delay: 0.1s; }
+    .music-content .music-player-compact { animation-delay: 0.2s; }
+
+    .projects-common-content .section-title { animation-delay: 0.1s; }
+    .projects-common-content .projects-grid-common { animation-delay: 0.2s; }
+
+    .clock-calendar-wrapper .premium-clock { animation-delay: 0.1s; }
+    .clock-calendar-wrapper .calendar-pro { animation-delay: 0.3s; }
+
+    .unique-objects-wrapper .glow-orb-unik { animation-delay: 0.1s; }
+    .unique-objects-wrapper .floating-objects { animation-delay: 0.2s; }
+
+    .contact-content .section-title { animation-delay: 0.1s; }
+    .contact-content .contact-sub { animation-delay: 0.2s; }
+    .contact-content .contact-grid { animation-delay: 0.3s; }
+    .contact-content .social-row-large { animation-delay: 0.4s; }
+    .contact-content .signature-outro { animation-delay: 0.5s; }
+
+    /* SLIDE 1 */
+    .name-block { max-width: 540px; }
+    #slide1 .greeting { color: #d3e6ff; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+    #slide1 .name { color: #fff; text-shadow: 0 5px 15px rgba(0, 20, 40, 0.7); }
+    #slide1 .name .highlight { color: #b8dcff; }
+    #slide1 .name .highlight::after { background: rgba(255, 255, 255, 0.2); }
+    #slide1 .title-tag { color: #c7dfff; }
+    #slide1 .title-tag .pill { background: #ffffff30; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.4); color: white; }
+
+    .greeting {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #4b6a8b;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .greeting i { font-size: 1.6rem; color: #2f4b6e; }
+    .name {
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #0f1c2e;
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+    }
+    .name .highlight {
+      color: #2d5f9e;
+      position: relative;
+      display: inline-block;
+    }
+    .name .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: rgba(45, 95, 158, 0.15);
+      z-index: -1;
+      border-radius: 4px;
+    }
+    .title-tag {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #3c5777;
+      margin: 1rem 0 1.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .title-tag .pill {
+      background: #ffffffcc;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f3a5f;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.8rem;
+      margin: 1.2rem 0 1rem 0;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      transition: 0.2s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    .social-btn:nth-child(1) { animation-delay: 0s; }
+    .social-btn:nth-child(2) { animation-delay: 0.4s; }
+    .social-btn:nth-child(3) { animation-delay: 0.8s; }
+    .social-btn:nth-child(4) { animation-delay: 1.2s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+    .social-btn:hover {
+      transform: translateY(-5px) scale(1.05) !important;
+      filter: brightness(1.2);
+      animation: none;
+    }
+    .social-btn.whatsapp { background: #25D366; }
+    .social-btn.instagram { background: #d62976; }
+    .social-btn.tiktok { background: #000000; }
+    .social-btn.facebook { background: #1877f2; }
+
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      transition: 0.2s;
+      margin-top: 1.2rem;
+      box-shadow: 0 8px 16px -8px rgba(0,0,0,0.4);
+      animation: shadowPulse 1.8s infinite ease-in-out;
+    }
+    @keyframes shadowPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3), 0 8px 16px -8px rgba(0,0,0,0.4); }
+      50% { box-shadow: 0 0 20px 8px rgba(255, 255, 255, 0.4), 0 12px 24px -4px rgba(0,0,0,0.5); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3), 0 8px 16px -8px rgba(0,0,0,0.4); }
+    }
+    .contact-button i { font-size: 1.2rem; }
+    .contact-button:hover {
+      background: white;
+      color: #0f1c2e;
+      border-color: white;
+      animation: none;
+      box-shadow: 0 15px 30px -5px rgba(255,255,255,0.3);
+    }
+
+    /* PROFILE LOGO WRAPPER - BULAT */
+    .profile-logo-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1/1;
+    }
+    .orb {
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9) 5%, rgba(200, 220, 250, 0.2) 70%);
+      filter: blur(35px);
+      z-index: 0;
+      animation: softPulse 8s infinite alternate;
+    }
+    @keyframes softPulse {
+      0% { opacity: 0.5; transform: scale(0.98); }
+      100% { opacity: 0.8; transform: scale(1.08); }
+    }
+    .logo-image {
+      position: relative;
+      width: 80%;
+      height: auto;
+      max-width: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 25px 40px -20px rgba(0,20,40,0.5), 0 0 0 5px rgba(255,255,255,0.7), 0 0 0 9px rgba(45,95,158,0.1);
+      z-index: 2;
+      transition: transform 0.4s;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+    .logo-image:hover { transform: scale(1.02) rotate(0.5deg); }
+    .logo-fallback {
+      display: none; 
+      width: 80%; 
+      max-width: 300px; 
+      aspect-ratio:1/1; 
+      border-radius:50%; 
+      background: linear-gradient(145deg, #1e3b5a, #2f5885); 
+      color: white; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 4rem; 
+      font-weight: 600; 
+      border: 6px solid rgba(255,255,255,0.7);
+    }
+
+    /* SLIDE 4 - KAMPUS */
+    .campus-square-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1/1;
+    }
+    .campus-square-img {
+      position: relative;
+      width: 80%;
+      max-width: 300px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 0px;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.7), 0 0 0 5px rgba(255,255,255,0.6), 0 0 0 9px rgba(180, 100, 150, 0.4);
+      z-index: 2;
+      transition: transform 0.3s;
+      border: 3px solid white;
+    }
+    .campus-square-img:hover { transform: scale(1.02); }
+    #slide4 .greeting,
+    #slide4 .name,
+    #slide4 .title-tag,
+    #slide4 .title-tag .pill {
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    #slide4 .name .highlight { color: #ffb6c1; }
+    #slide4 .name .highlight::after { background: rgba(255, 182, 193, 0.3); }
+    #slide4 .title-tag .pill {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.6);
+      color: white;
+    }
+    .campus-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff30;
+      backdrop-filter: blur(10px);
+      border: 1.5px solid white;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px -6px black;
+    }
+    .campus-link-btn:hover {
+      background: white;
+      color: #2d1b3a;
+    }
+
+    /* SLIDE 2 - PUTIH */
+    #slide2 .about-content { 
+      max-width: 560px; 
+    }
+    #slide2 .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e2b3c;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+    #slide2 .section-title i { 
+      color: #2d5f9e; 
+      margin-right: 10px; 
+    }
+    #slide2 .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 1.5rem;
+      margin: 1.8rem 0;
+    }
+    #slide2 .bio-item { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 4px; 
+    }
+    #slide2 .bio-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #5e7a9c;
+    }
+    #slide2 .bio-value {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1b3149;
+      line-height: 1.3;
+    }
+    #slide2 .bio-value i {
+      color: #2d5f9e;
+      font-size: 1.1rem;
+      margin-right: 5px;
+      width: 22px;
+    }
+    #slide2 .description-box {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.8rem;
+      margin: 1.2rem 0 0.5rem;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 8px 18px -10px rgba(0,0,0,0.1);
+    }
+    #slide2 .description-box p { 
+      font-size: 1rem; 
+      line-height: 1.5; 
+      color: #26425f; 
+    }
+    #slide2 .signature {
+      margin-top: 1.2rem;
+      font-style: italic;
+      color: #2f5885;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    #slide2 .signature i {
+      color: #c44569;
+    }
+
+    /* SLIDE 3 */
+    .projects-content { width: 100%; max-width: 600px; }
+    #slide3 .section-title,
+    #slide3 .project-name { color: white; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    #slide3 .project-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    #slide3 .project-card:hover { background: rgba(255,255,255,0.3); }
+    #slide3 .project-name { border-top-color: rgba(255,255,255,0.3); color: white; }
+    #slide3 .project-img { border: 2px solid rgba(255,255,255,0.7); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.8rem;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 1.5rem;
+      padding: 0.8rem 0.5rem 0.5rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.8); }
+    .project-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 1.2rem;
+      background: #b6cae0;
+      margin-bottom: 0.5rem;
+      border: 2px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #2f4b6e;
+    }
+    .project-img-fallback { background: linear-gradient(145deg, #2d5f9e, #acc9f0); color: white; }
+    .project-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f3f64;
+      margin-top: 0.2rem;
+      border-top: 1px dashed rgba(45,95,158,0.3);
+      padding-top: 0.4rem;
+      width: 100%;
+    }
+
+    /* SLIDE 5 */
+    #slide5 .clock-calendar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 300px;
+    }
+    .premium-clock {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.25);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4), inset 0 0 30px rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: clockGlow 4s infinite alternate;
+    }
+    @keyframes clockGlow {
+      0% { box-shadow: 0 15px 30px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.1); }
+      100% { box-shadow: 0 15px 40px rgba(255,215,0,0.2), inset 0 0 30px rgba(255,255,255,0.3); }
+    }
+    .clock-face-premium {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(10, 20, 35, 0.7);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .clock-hour-premium, .clock-minute-premium, .clock-second-premium {
+      position: absolute;
+      border-radius: 10px;
+      transform-origin: bottom center;
+      bottom: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .clock-hour-premium {
+      width: 4px;
+      height: 35px;
+      background: linear-gradient(to top, #ffd966, #ffb347);
+      box-shadow: 0 0 10px #ffb347;
+    }
+    .clock-minute-premium {
+      width: 3px;
+      height: 45px;
+      background: linear-gradient(to top, #aaccff, #7aa3ff);
+      box-shadow: 0 0 10px #7aa3ff;
+    }
+    .clock-second-premium {
+      width: 2px;
+      height: 55px;
+      background: linear-gradient(to top, #ff8888, #ff5555);
+      box-shadow: 0 0 10px #ff5555;
+    }
+    .clock-center-premium {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, white, #ffd966);
+      z-index: 10;
+      box-shadow: 0 0 15px gold;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .clock-mark-premium {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    .clock-mark-premium span {
+      position: absolute;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-shadow: 0 0 8px gold, 0 0 15px rgba(255,215,0,0.5);
+    }
+    .mark-12-premium { top: 10px; left: 50%; transform: translateX(-50%); }
+    .mark-3-premium { right: 10px; top: 50%; transform: translateY(-50%); }
+    .mark-6-premium { bottom: 10px; left: 50%; transform: translateX(-50%); }
+    .mark-9-premium { left: 10px; top: 50%; transform: translateY(-50%); }
+    .calendar-pro {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 25px;
+      padding: 1rem 1rem;
+      width: 100%;
+      max-width: 280px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.1);
+      transition: all 0.3s;
+    }
+    .calendar-pro:hover {
+      box-shadow: 0 20px 40px -8px rgba(255,215,0,0.3), inset 0 0 25px rgba(255,255,255,0.15);
+      border-color: rgba(255,215,0,0.3);
+    }
+    .calendar-header-pro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .month-year-pro {
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.2);
+      letter-spacing: 0.3px;
+    }
+    .calendar-weekdays-pro {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .calendar-days-pro {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.2rem;
+      text-align: center;
+    }
+    .calendar-day-pro {
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 500;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      transition: all 0.2s ease;
+      cursor: default;
+      border: 1px solid transparent;
+    }
+    .calendar-day-pro.today-pro {
+      background: linear-gradient(135deg, #ffd966, #ffb347);
+      color: #1e2b3c;
+      font-weight: 700;
+      box-shadow: 0 0 15px #ffb347;
+      border: 1px solid white;
+    }
+    .calendar-day-pro.weekend-pro {
+      color: #ffb3b3;
+    }
+    .calendar-day-pro:not(.today-pro):hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.1);
+      border-color: rgba(255,255,255,0.3);
+    }
+    .photo-content { width: 100%; max-width: 600px; }
+    #slide5 .section-title,
+    #slide5 .photo-name { color: white; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    #slide5 .photo-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    #slide5 .photo-card:hover { 
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 20px -12px #00000080;
+    }
+    #slide5 .photo-name { border-top-color: rgba(255,255,255,0.3); color: white; }
+    #slide5 .photo-img { border: 2px solid rgba(255,255,255,0.7); }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.3) transparent;
+    }
+    .photo-grid::-webkit-scrollbar {
+      width: 5px;
+    }
+    .photo-grid::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .photo-grid::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3);
+      border-radius: 10px;
+    }
+    .photo-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 1rem;
+      padding: 0.5rem 0.3rem 0.3rem 0.3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .photo-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 0.8rem;
+      background: #b6cae0;
+      margin-bottom: 0.3rem;
+      border: 2px solid rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #2f4b6e;
+    }
+    .photo-img-fallback { 
+      background: linear-gradient(145deg, #2d5f9e, #acc9f0); 
+      color: white; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .photo-name {
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: white;
+      margin-top: 0.2rem;
+      border-top: 1px dashed rgba(255,255,255,0.3);
+      padding-top: 0.3rem;
+      width: 100%;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* SLIDE 6 - MUSIC PLAYER dengan BENDA BERGERAK UNIK */
+    #slide6 .music-content {
+      width: 100%;
+      max-width: 550px;
+    }
+    #slide6 .section-title {
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      margin-bottom: 1.2rem;
+    }
+    
+    .unique-objects-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1/1;
+    }
+    
+    .floating-objects {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .object-unik {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.3);
+      animation: gerakUnik 8s infinite alternate;
+    }
+    
+    .object-unik:nth-child(1) {
+      top: 5%;
+      left: 5%;
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(145deg, #ff6b6b, #ff8e8e);
+      border-radius: 30% 70% 50% 50% / 30% 40% 60% 70%;
+      animation: gerakUnik1 6s infinite alternate;
+      border-color: #ffd700;
+    }
+    
+    .object-unik:nth-child(2) {
+      bottom: 10%;
+      right: 10%;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(145deg, #4ecdc4, #45b7aa);
+      border-radius: 60% 40% 30% 70% / 70% 30% 70% 40%;
+      animation: gerakUnik2 7s infinite alternate-reverse;
+      border-color: #7fffd4;
+    }
+    
+    .object-unik:nth-child(3) {
+      top: 20%;
+      right: 15%;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(145deg, #a8e6cf, #7dc9a8);
+      border-radius: 40% 60% 70% 30% / 50% 50% 50% 50%;
+      animation: gerakUnik3 5s infinite alternate;
+      border-color: #98fb98;
+    }
+    
+    .object-unik:nth-child(4) {
+      bottom: 15%;
+      left: 15%;
+      width: 75px;
+      height: 75px;
+      background: linear-gradient(145deg, #ffd93d, #f7c548);
+      border-radius: 50% 20% 50% 20% / 40% 60% 40% 60%;
+      animation: gerakUnik4 9s infinite alternate-reverse;
+      border-color: #ffff00;
+    }
+    
+    .object-unik:nth-child(5) {
+      top: 40%;
+      left: 0%;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #b983ff, #9d65ff);
+      border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+      animation: gerakUnik5 6.5s infinite alternate;
+      border-color: #dda0dd;
+    }
+    
+    .object-unik:nth-child(6) {
+      bottom: 30%;
+      right: 0%;
+      width: 85px;
+      height: 85px;
+      background: linear-gradient(145deg, #95adfa, #6d8af2);
+      border-radius: 30% 70% 20% 80% / 50% 40% 60% 50%;
+      animation: gerakUnik6 8.5s infinite alternate-reverse;
+      border-color: #87cefa;
+    }
+    
+    @keyframes gerakUnik1 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(15px, -15px) rotate(45deg) scale(1.1); }
+    }
+    @keyframes gerakUnik2 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(-15px, 10px) rotate(-30deg) scale(0.9); }
+    }
+    @keyframes gerakUnik3 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(10px, 15px) rotate(60deg) scale(1.15); }
+    }
+    @keyframes gerakUnik4 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(-10px, -10px) rotate(-45deg) scale(0.95); }
+    }
+    @keyframes gerakUnik5 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(20px, 5px) rotate(30deg) scale(1.05); }
+    }
+    @keyframes gerakUnik6 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(-20px, -5px) rotate(-60deg) scale(1.2); }
+    }
+    
+    .glow-orb-unik {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(100,200,255,0.3), transparent 70%);
+      filter: blur(50px);
+      z-index: 0;
+      animation: orbPulseUnik 5s infinite alternate;
+    }
+    
+    @keyframes orbPulseUnik {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 0.6; transform: scale(1.3); }
+    }
+    
+    .music-player-compact {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 28px;
+      padding: 1.5rem 1.5rem;
+      width: 100%;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.6), inset 0 0 30px rgba(255,255,255,0.1);
+      transition: all 0.3s;
+    }
+    .music-player-compact:hover {
+      box-shadow: 0 25px 50px -12px rgba(100,150,255,0.3), inset 0 0 35px rgba(255,255,255,0.15);
+      border-color: rgba(100,150,255,0.3);
+    }
+    .music-header-compact {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .music-cover-compact {
+      width: 55px;
+      height: 55px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: white;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .music-info-compact {
+      flex: 1;
+    }
+    .music-info-compact h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+      color: white;
+    }
+    .music-info-compact p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      color: rgba(255,255,255,0.9);
+    }
+    .controls-compact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .control-btn-compact {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+    }
+    .control-btn-compact:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .control-btn-compact.play-pause-compact {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      font-size: 1.6rem;
+      box-shadow: 0 8px 20px rgba(102,126,234,0.5);
+    }
+    .control-btn-compact.play-pause-compact:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(102,126,234,0.7);
+    }
+    .progress-compact {
+      margin: 1.2rem 0;
+    }
+    .progress-bar-compact {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+    .progress-fill-compact {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 10px;
+      position: relative;
+      transition: width 0.1s linear;
+    }
+    .progress-fill-compact::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px white;
+    }
+    .time-info-compact {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.7rem;
+    }
+    .volume-compact {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: white;
+      margin: 1rem 0 0.5rem;
+    }
+    .volume-compact i {
+      width: 18px;
+      font-size: 0.95rem;
+    }
+    .volume-slider-compact {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    .volume-fill-compact {
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 10px;
+      position: relative;
+    }
+    .volume-fill-compact::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+    .playlist-compact {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+      max-height: 180px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    .playlist-compact::-webkit-scrollbar {
+      width: 4px;
+    }
+    .playlist-compact::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .playlist-compact::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+    }
+    .playlist-item-compact {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 0.2rem;
+    }
+    .playlist-item-compact:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .playlist-item-compact.active-compact {
+      background: rgba(102,126,234,0.2);
+      border-left: 3px solid #667eea;
+    }
+    .playlist-item-compact i {
+      width: 20px;
+      font-size: 0.9rem;
+      color: #667eea;
+    }
+    .playlist-info-compact {
+      flex: 1;
+    }
+    .playlist-info-compact h4 {
+      font-size: 0.8rem;
+      margin-bottom: 0.1rem;
+    }
+    .playlist-info-compact p {
+      font-size: 0.6rem;
+      opacity: 0.6;
+    }
+    .playlist-duration-compact {
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+
+    /* SLIDE 7,8,9,10 - PROJECTS dengan teks dan tombol */
+    .projects-common-content {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .projects-common-content .section-title {
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+      text-align: center;
+    }
+    
+    .projects-grid-common {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .project-card-common {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1rem 0.8rem 1.2rem;
+      transition: transform 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .project-card-common:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.4);
+    }
+    
+    .project-img-common {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      margin-bottom: 0.8rem;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .project-title-common {
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0.3rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    
+    .project-button-common {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    .project-button-common:hover {
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      transform: scale(1.05);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+    
+    /* ===== SLIDE 11 KONTAK & SOSMED (CENTERED) ===== */
+    #slide11 .container-split {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    #slide11 .left-panel, 
+    #slide11 .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    #slide11 .contact-content {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    #slide11 .right-panel .map-placeholder {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1/1;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 25px 40px -15px black;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    #slide11 .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #slide11 .section-title i {
+      color: #ffd966;
+      font-size: 2rem;
+    }
+    #slide11 .contact-sub {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #ffd966;
+      padding-left: 1.2rem;
+    }
+    #slide11 .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.8rem 0;
+    }
+    #slide11 .contact-item {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      padding: 1rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.25s;
+      color: white;
+      text-decoration: none;
+    }
+    #slide11 .contact-item:hover {
+      background: rgba(255,255,255,0.25);
+      transform: scale(1.02);
+      border-color: #ffd966;
+    }
+    #slide11 .contact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    #slide11 .contact-detail h4 {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.1rem;
+    }
+    #slide11 .contact-detail p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      word-break: break-word;
+    }
+    #slide11 .social-row-large {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    #slide11 .social-btn-large {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      transition: 0.25s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    #slide11 .social-btn-large:hover {
+      transform: translateY(-5px) scale(1.05);
+      filter: brightness(1.2);
+    }
+    #slide11 .signature-outro {
+      margin-top: 2.5rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px dashed rgba(255,255,255,0.3);
+      padding-top: 1.2rem;
+    }
+    .map-placeholder i {
+      font-size: 4rem;
+      color: #ffd966;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 8px black);
+    }
+    .map-placeholder p {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .map-placeholder small {
+      opacity: 0.8;
+      margin-top: 0.3rem;
+    }
+
+    /* NAVIGASI */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0.8rem 0 1.2rem 0;
+      background: rgba(20,30,40,0.2);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-dots { display: flex; gap: 10px; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: #a1bbd8;
+      border-radius: 20px;
+      transition: 0.2s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .dot.active {
+      width: 28px;
+      background: #1f3f64;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    }
+    .nav-arrow {
+      background: rgba(255,255,255,0.8);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #1f3f64;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    .nav-arrow:hover { background: #1f3f64; color: white; transform: scale(1.03); }
+
+    @media screen and (max-width: 900px) {
+      .left-panel { padding: 1.8rem 1.5rem 1.8rem 2rem; }
+      .right-panel { padding: 1.5rem 1rem; }
+      .profile-logo-wrapper, .campus-square-wrapper, .unique-objects-wrapper { max-width: 260px; }
+      .logo-image, .campus-square-img { max-width: 220px; }
+      .name { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+      .bio-grid { gap: 0.8rem 1rem; }
+      .bio-value { font-size: 1rem; }
+      .project-grid { gap: 0.8rem; }
+      .photo-grid { gap: 0.6rem; }
+      .projects-grid-common { gap: 1rem; }
+    }
+    @media screen and (max-width: 600px) {
+      .left-panel { padding: 1.2rem 1rem 1.2rem 1.2rem; }
+      .right-panel { padding: 1rem 0.5rem; }
+      .profile-logo-wrapper, .campus-square-wrapper, .unique-objects-wrapper { max-width: 180px; }
+      .logo-image, .campus-square-img { max-width: 150px; }
+      .name { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+      .social-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+      .contact-button { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+      .bio-grid { gap: 0.5rem 0.8rem; }
+      .bio-value { font-size: 0.8rem; }
+      .section-title { font-size: 1.3rem; }
+      .project-name { font-size: 0.6rem; }
+      .campus-link-btn { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-name { font-size: 0.6rem; }
+      .projects-grid-common { gap: 0.8rem; }
+      .project-title-common { font-size: 0.9rem; }
+      .project-button-common { padding: 0.4rem 1rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slider-container">
+    <div class="slides-wrapper" id="slidesWrapper">
+      <!-- SLIDE 1 -->
+      <div class="slide" id="slide1">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="name-block">
+              <div class="greeting"><i class="fas fa-crown"></i> <span>MARI BERKARYA MENJADI PROGRAMER </span></div>
+              <h1 class="name"><span class="highlight">ERUTD</span> M THALIF</h1>
+              <div class="title-tag"><span>✦ architecture moderne</span><span class="pill">React · Node · Cloud</span><span>✦ UI/UX edge</span></div>
+              <div class="social-row">
+                <a href="#" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+              </div>
+              <a href="#" class="contact-button" onclick="alert('Hubungi via sosial media atau email erutd@thalif.dev')"><i class="fas fa-paper-plane"></i> Hubungi Saya</a>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="profile-logo-wrapper"><div class="orb"></div><img src="profil.jpg" alt="profil" class="logo-image"><div class="logo-fallback">EM</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 - PUTIH -->
+      <div class="slide" id="slide2">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="about-content">
+              <div class="section-title"><i class="fas fa-user-astronaut"></i> tentang saya</div>
+              <div class="bio-grid">
+                <div class="bio-item"><span class="bio-label">Nama lengkap</span><span class="bio-value"><i class="fas fa-id-card"></i> Erutd M Thalif</span></div>
+                <div class="bio-item"><span class="bio-label">Tempat, tgl lahir</span><span class="bio-value"><i class="fas fa-calendar-alt"></i> Sirilogui, 07 April 2002</span></div>
+                <div class="bio-item"><span class="bio-label">Domisili</span><span class="bio-value"><i class="fas fa-map-pin"></i> Mentawai</span></div>
+                <div class="bio-item"><span class="bio-label">Pendidikan</span><span class="bio-value"><i class="fas fa-graduation-cap"></i> S1 Informatika · UPI Yptk</span></div>
+                <div class="bio-item"><span class="bio-label">Pengalaman</span><span class="bio-value"><i class="fas fa-briefcase"></i> 2+ tahun fullstack</span></div>
+                <div class="bio-item"><span class="bio-label">Spesialisasi</span><span class="bio-value"><i class="fas fa-microchip"></i> Html, Css, JS</span></div>
+                <div class="bio-item"><span class="bio-label">Email</span><span class="bio-value"><i class="fas fa-envelope-open"></i>erutd@gmail.com</span></div>
+                <div class="bio-item"><span class="bio-label">Bahasa</span><span class="bio-value"><i class="fas fa-language"></i> Indonesia, Inggris</span></div>
+              </div>
+              <div class="description-box"><p><i class="fas fa-quote-left"></i> Fullstack developer, arsitektur kode bersih & pengalaman intuitif.</p></div>
+              <div class="signature"><i class="fas fa-heart" style="color:#c44569;"></i><span>“berkarya dengan hati”</span></div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="profile-logo-wrapper"><div class="orb"></div><img src="profil.jpg" alt="profil" class="logo-image"><div class="logo-fallback">EM</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide" id="slide3">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="projects-content">
+              <div class="section-title"><i class="fas fa-code-branch"></i> 8 project unggulan</div>
+              <div class="project-grid">
+                <div class="project-card" onclick="alert('Dashboard Analytics')"><img class="project-img" src="dasboard.jpg" alt="proj1" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>📊</div>'"><span class="project-name">DASHBOARD</span></div>
+                <div class="project-card" onclick="alert('E‑commerce Platform')"><img class="project-img" src="comerce.jpg" alt="proj2" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>🛒</div>'"><span class="project-name">ECOMMERCE</span></div>
+                <div class="project-card" onclick="alert('Coffe')"><img class="project-img" src="cofe.jpg" alt="proj3" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>💰</div>'"><span class="project-name">WEB COFFEE</span></div>
+                <div class="project-card" onclick="alert('Produk')"><img class="project-img" src="produk.jpg" alt="proj4" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>📇</div>'"><span class="project-name">WEB JUALAN PRODUK</span></div>
+                <div class="project-card" onclick="alert('Tiket')"><img class="project-img" src="tiket.jpg" alt="proj5" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>📝</div>'"><span class="project-name">WEB PEMBELIAN TIKET</span></div>
+                <div class="project-card" onclick="alert('Bisnis')"><img class="project-img" src="bisnis.jpg" alt="proj6" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>📡</div>'"><span class="project-name">WEB USAHA/BISNIS</span></div>
+                <div class="project-card" onclick="alert('Games')"><img class="project-img" src="games.jpg" alt="proj7" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>🤖</div>'"><span class="project-name">WEB GAMES</span></div>
+                <div class="project-card" onclick="alert('Tugas')"><img class="project-img" src="tugas.jpg" alt="proj8" onerror="this.src='';this.outerHTML='<div class=\'project-img project-img-fallback\'>🔗</div>'"><span class="project-name">WEB TUGAS </span></div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="profile-logo-wrapper"><div class="orb"></div><img src="profil.jpg" alt="profil" class="logo-image"><div class="logo-fallback">EM</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 -->
+      <div class="slide" id="slide4">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="name-block">
+              <div class="greeting"><i class="fas fa-university"></i> <span>PADANG</span></div>
+              <h1 class="name"><span class="highlight">KAMPUS</span> UPI</h1>
+              <div class="title-tag">
+                <span>✦ Sumatera Barat</span>
+                <span class="pill">Informatika · 2021</span>
+                <span>✦ sumber ilmu</span>
+              </div>
+              <p style="color: rgba(255,255,255,0.9); margin: 1rem 0; font-size: 1rem; max-width: 400px; backdrop-filter: blur(5px); padding: 0.2rem 0;">Universitas Putra Indonesia, kampus nasional. Belajar, berkarya, mengabdi.</p>
+              <a href="https://upiyptk.ac.id" target="_blank" class="campus-link-btn" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Situs Resmi Kampus
+              </a>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="campus-square-wrapper">
+              <img class="campus-square-img" src="upi.jpg" alt="Gedung kampus UPI" onerror="this.onerror=null; this.src='https://upiyptk.ac.id'">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 -->
+      <div class="slide" id="slide5">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="photo-content">
+              <div class="section-title"><i class="fas fa-images"></i> koleksi foto</div>
+              <div class="photo-grid">
+                <div class="photo-card" onclick="alert('Foto 1: Liburan di Pantai')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Beach1&backgroundColor=b6e3f4" alt="foto1" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🏖️</div>'"><span class="photo-name">PANTAI 2023</span></div>
+                <div class="photo-card" onclick="alert('Foto 2: Gunung Bromo')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Mountain2&backgroundColor=c0a080" alt="foto2" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🌋</div>'"><span class="photo-name">BROMO</span></div>
+                <div class="photo-card" onclick="alert('Foto 3: Kota Yogyakarta')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=City3&backgroundColor=90c0a0" alt="foto3" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🏙️</div>'"><span class="photo-name">JOGJA</span></div>
+                <div class="photo-card" onclick="alert('Foto 4: Kafe Kekinian')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Cafe4&backgroundColor=d4a5a5" alt="foto4" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>☕</div>'"><span class="photo-name">NGOPI</span></div>
+                <div class="photo-card" onclick="alert('Foto 5: Konser Musik')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Concert5&backgroundColor=9b59b6" alt="foto5" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🎵</div>'"><span class="photo-name">KONSER</span></div>
+                <div class="photo-card" onclick="alert('Foto 6: Hewan Peliharaan')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Cat6&backgroundColor=e67e22" alt="foto6" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🐱</div>'"><span class="photo-name">KUCING</span></div>
+                <div class="photo-card" onclick="alert('Foto 7: Makanan Kesukaan')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Food7&backgroundColor=e74c3c" alt="foto7" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🍜</div>'"><span class="photo-name">RAMEN</span></div>
+                <div class="photo-card" onclick="alert('Foto 8: Olahraga')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Sport8&backgroundColor=3498db" alt="foto8" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>⚽</div>'"><span class="photo-name">FUTSAL</span></div>
+                <div class="photo-card" onclick="alert('Foto 9: Tempat Wisata')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Travel9&backgroundColor=2ecc71" alt="foto9" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🗿</div>'"><span class="photo-name">CANDI</span></div>
+                <div class="photo-card" onclick="alert('Foto 10: Momen Keluarga')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Family10&backgroundColor=f1c40f" alt="foto10" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>👨‍👩‍👧</div>'"><span class="photo-name">KELUARGA</span></div>
+                <div class="photo-card" onclick="alert('Foto 11: Malam Hari')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Night11&backgroundColor=34495e" alt="foto11" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🌃</div>'"><span class="photo-name">MALAM</span></div>
+                <div class="photo-card" onclick="alert('Foto 12: Karya Seni')"><img class="photo-img" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Art12&backgroundColor=8e44ad" alt="foto12" onerror="this.src='';this.outerHTML='<div class=\'photo-img photo-img-fallback\'>🎨</div>'"><span class="photo-name">SENI</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="clock-calendar-wrapper">
+              <div class="premium-clock">
+                <div class="clock-face-premium">
+                  <div class="clock-mark-premium">
+                    <span class="mark-12-premium">12</span>
+                    <span class="mark-3-premium">3</span>
+                    <span class="mark-6-premium">6</span>
+                    <span class="mark-9-premium">9</span>
+                  </div>
+                  <div class="clock-hour-premium" id="hour-hand"></div>
+                  <div class="clock-minute-premium" id="minute-hand"></div>
+                  <div class="clock-second-premium" id="second-hand"></div>
+                  <div class="clock-center-premium"></div>
+                </div>
+              </div>
+              <div class="calendar-pro" id="calendar">
+                <div class="calendar-header-pro">
+                  <span class="month-year-pro" id="month-year">Februari 2026</span>
+                </div>
+                <div class="calendar-weekdays-pro">
+                  <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                </div>
+                <div class="calendar-days-pro" id="calendar-days"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6 -->
+      <div class="slide" id="slide6">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="music-content">
+              <div class="section-title"><i class="fas fa-headphones-alt"></i> music player</div>
+              
+              <div class="music-player-compact">
+                <div class="music-header-compact">
+                  <div class="music-cover-compact" id="music-cover-compact">
+                    <i class="fas fa-music"></i>
+                  </div>
+                  <div class="music-info-compact">
+                    <h3 id="current-song-title-compact">Lofi Study</h3>
+                    <p id="current-song-artist-compact">lofi boy</p>
+                  </div>
+                </div>
+                
+                <div class="controls-compact">
+                  <div class="control-btn-compact" id="prev-song-compact"><i class="fas fa-backward-step"></i></div>
+                  <div class="control-btn-compact play-pause-compact" id="play-pause-compact"><i class="fas fa-play" id="play-icon-compact"></i></div>
+                  <div class="control-btn-compact" id="next-song-compact"><i class="fas fa-forward-step"></i></div>
+                </div>
+                
+                <div class="progress-compact">
+                  <div class="progress-bar-compact" id="progress-bar-compact">
+                    <div class="progress-fill-compact" id="progress-fill-compact" style="width: 0%"></div>
+                  </div>
+                  <div class="time-info-compact">
+                    <span id="current-time-compact">0:00</span>
+                    <span id="duration-compact">3:30</span>
+                  </div>
+                </div>
+                
+                <div class="volume-compact">
+                  <i class="fas fa-volume-high" id="volume-icon-compact"></i>
+                  <div class="volume-slider-compact" id="volume-slider-compact">
+                    <div class="volume-fill-compact" id="volume-fill-compact" style="width: 70%"></div>
+                  </div>
+                </div>
+                
+                <div class="playlist-compact" id="playlist-compact">
+                  <div class="playlist-item-compact active-compact" data-index="0" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+                    <i class="fas fa-music"></i>
+                    <div class="playlist-info-compact">
+                      <h4>Lofi Study</h4>
+                      <p>lofi boy</p>
+                    </div>
+                    <span class="playlist-duration-compact">3:30</span>
+                  </div>
+                  <div class="playlist-item-compact" data-index="1" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+                    <i class="fas fa-guitar"></i>
+                    <div class="playlist-info-compact">
+                      <h4>Jazz Night</h4>
+                      <p>smooth jazz</p>
+                    </div>
+                    <span class="playlist-duration-compact">4:15</span>
+                  </div>
+                  <div class="playlist-item-compact" data-index="2" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">
+                    <i class="fas fa-drum"></i>
+                    <div class="playlist-info-compact">
+                      <h4>Chill Beats</h4>
+                      <p>chillhop</p>
+                    </div>
+                    <span class="playlist-duration-compact">3:45</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="unique-objects-wrapper">
+              <div class="glow-orb-unik"></div>
+              <div class="floating-objects">
+                <div class="object-unik"></div>
+                <div class="object-unik"></div>
+                <div class="object-unik"></div>
+                <div class="object-unik"></div>
+                <div class="object-unik"></div>
+                <div class="object-unik"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 7 - COFFEE PROJECTS -->
+      <div class="slide" id="slide7">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="projects-common-content">
+              <div class="section-title"><i class="fas fa-mug-hot"></i> coffee projects</div>
+              <div class="projects-grid-common">
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Espresso">
+                  <span class="project-title-common">Espresso</span>
+                  <a href="https://www.starbucks.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cappuccino">
+                  <span class="project-title-common">Cappuccino</span>
+                  <a href="https://www.dunkindonuts.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Latte">
+                  <span class="project-title-common">Latte</span>
+                  <a href="https://www.lavazza.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mocha">
+                  <span class="project-title-common">Mocha</span>
+                  <a href="https://www.nescafe.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <!-- Kosong -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 8 - PROJEK LAINNYA -->
+      <div class="slide" id="slide8">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="projects-common-content">
+              <div class="section-title"><i class="fas fa-rocket"></i> projek lainnya</div>
+              <div class="projects-grid-common">
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="GitHub">
+                  <span class="project-title-common">GitHub</span>
+                  <a href="https://github.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Vercel">
+                  <span class="project-title-common">Vercel</span>
+                  <a href="https://vercel.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Netlify">
+                  <span class="project-title-common">Netlify</span>
+                  <a href="https://netlify.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="AWS">
+                  <span class="project-title-common">AWS</span>
+                  <a href="https://aws.amazon.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <!-- Kosong -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 9 - DESAIN PROJEK -->
+      <div class="slide" id="slide9">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="projects-common-content">
+              <div class="section-title"><i class="fas fa-paint-brush"></i> desain projek</div>
+              <div class="projects-grid-common">
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Figma">
+                  <span class="project-title-common">Figma</span>
+                  <a href="https://www.figma.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Adobe XD">
+                  <span class="project-title-common">Adobe XD</span>
+                  <a href="https://www.adobe.com/products/xd.html" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sketch">
+                  <span class="project-title-common">Sketch</span>
+                  <a href="https://www.sketch.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Canva">
+                  <span class="project-title-common">Canva</span>
+                  <a href="https://www.canva.com" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <!-- Kosong -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 10 - MOBILE APPS -->
+      <div class="slide" id="slide10">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="projects-common-content">
+              <div class="section-title"><i class="fas fa-mobile-alt"></i> mobile apps</div>
+              <div class="projects-grid-common">
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Flutter">
+                  <span class="project-title-common">Flutter</span>
+                  <a href="https://flutter.dev" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="React Native">
+                  <span class="project-title-common">React Native</span>
+                  <a href="https://reactnative.dev" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Kotlin">
+                  <span class="project-title-common">Kotlin</span>
+                  <a href="https://kotlinlang.org" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+                <div class="project-card-common">
+                  <img class="project-img-common" src="https://images.unsplash.com/photo-1581276879432-15e5057f34b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Swift">
+                  <span class="project-title-common">Swift</span>
+                  <a href="https://developer.apple.com/swift" target="_blank" class="project-button-common">Lihat Projek</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <!-- Kosong -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 11 - KONTAK DAN SOSMED (PENUTUP) -->
+      <div class="slide" id="slide11">
+        <div class="container-split">
+          <div class="left-panel">
+            <div class="contact-content">
+              <div class="section-title"><i class="fas fa-address-card"></i> kontak & sosial</div>
+              <div class="contact-sub">mari terhubung untuk kolaborasi profesional</div>
+              
+              <div class="contact-grid">
+                <a href="#" class="contact-item" onclick="alert('Email: erutd@thalif.dev')">
+                  <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+                  <div class="contact-detail"><h4>Email</h4><p>erutd@thalif.dev</p></div>
+                </a>
+                <a href="#" class="contact-item" onclick="alert('Telepon: +62 812 3456 7890')">
+                  <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
+                  <div class="contact-detail"><h4>Telepon</h4><p>+62 821-6929-8599</p></div>
+                </a>
+                <a href="#" class="contact-item" onclick="alert('LinkedIn: /in/erutd')">
+                  <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
+                  <div class="contact-detail"><h4>LinkedIn</h4><p>/in/erutd-thalif</p></div>
+                </a>
+                <a href="#" class="contact-item" onclick="alert('GitHub: @erutd')">
+                  <span class="contact-icon"><i class="fab fa-github"></i></span>
+                  <div class="contact-detail"><h4>GitHub</h4><p>@erutd-dev</p></div>
+                </a>
+              </div>
+
+              <div class="social-row-large">
+                <a href="#" class="social-btn-large whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-btn-large instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn-large tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-btn-large facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn-large" style="background:#0077b5;"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+
+              <div class="signature-outro">
+                <i class="fas fa-crown" style="color: #ffd966;"></i>
+                <span>© 2025 Erutd M Thalif — fullstack & profesional. terima kasih</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="map-placeholder">
+              <i class="fas fa-map-marked-alt"></i>
+              <p>Mentawai, Indonesia</p>
+              <small>siap kerja remote / onsite</small>
+              <div style="margin-top: 1rem; font-size: 2rem; opacity: 0.6;">🌏</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGASI (11 dot) -->
+    <div class="nav-controls">
+      <button class="nav-arrow" id="prevSlide"><i class="fas fa-arrow-left"></i></button>
+      <div class="nav-dots" id="navDots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+        <span class="dot" data-index="4"></span>
+        <span class="dot" data-index="5"></span>
+        <span class="dot" data-index="6"></span>
+        <span class="dot" data-index="7"></span>
+        <span class="dot" data-index="8"></span>
+        <span class="dot" data-index="9"></span>
+        <span class="dot" data-index="10"></span>
+      </div>
+      <button class="nav-arrow" id="nextSlide"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Audio element -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <script>
+    (function() {
+      // ========== SLIDER NAVIGATION (11 slide) ==========
+      const slidesWrapper = document.getElementById('slidesWrapper');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      
+      if (!slidesWrapper || !dots.length || !prevBtn || !nextBtn) {
+        console.error('Elemen navigasi tidak ditemukan');
+        return;
+      }
+      
+      let currentIndex = 0;
+      const totalSlides = 11;
+
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        
+        currentIndex = index;
+        slidesWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        
+        dots.forEach((dot, i) => {
+          if (i === currentIndex) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', function(e) {
+          const index = parseInt(this.getAttribute('data-index'));
+          if (!isNaN(index)) {
+            goToSlide(index);
+          }
+        });
+      });
+
+      prevBtn.addEventListener('click', function() {
+        goToSlide(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', function() {
+        goToSlide(currentIndex + 1);
+      });
+
+      // fallback logo
+      document.querySelectorAll('.logo-image').forEach(img => {
+        const fallback = img.nextElementSibling;
+        if (!fallback || !fallback.classList.contains('logo-fallback')) return;
+        
+        const onError = () => { 
+          img.style.display = 'none'; 
+          if (fallback) fallback.style.display = 'flex'; 
+        };
+        
+        const onLoad = () => { 
+          if (fallback) fallback.style.display = 'none'; 
+          img.style.display = 'block'; 
+        };
+        
+        img.addEventListener('error', onError);
+        img.addEventListener('load', onLoad);
+        
+        if (img.complete) {
+          if (img.naturalHeight === 0) {
+            onError();
+          } else {
+            onLoad();
+          }
+        }
+      });
+
+      // Jam
+      function updateClock() {
+        const now = new Date();
+        const hours = now.getHours() % 12;
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        
+        const hourDeg = (hours * 30) + (minutes * 0.5);
+        const minuteDeg = minutes * 6;
+        const secondDeg = seconds * 6;
+        
+        const hourHand = document.getElementById('hour-hand');
+        const minuteHand = document.getElementById('minute-hand');
+        const secondHand = document.getElementById('second-hand');
+        
+        if (hourHand) hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        if (minuteHand) minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+        if (secondHand) secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+      }
+
+      function updateCalendar() {
+        const now = new Date();
+        const month = now.getMonth();
+        const year = now.getFullYear();
+        const today = now.getDate();
+        
+        const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const monthYearEl = document.getElementById('month-year');
+        if (monthYearEl) monthYearEl.textContent = `${monthNames[month]} ${year}`;
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        let calendarHTML = '';
+        for (let i = 0; i < firstDay; i++) calendarHTML += '<div class="calendar-day-pro"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const isToday = (d === today) ? ' today-pro' : '';
+          const dayOfWeek = new Date(year, month, d).getDay();
+          const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6) ? ' weekend-pro' : '';
+          calendarHTML += `<div class="calendar-day-pro${isToday}${isWeekend}">${d}</div>`;
+        }
+        const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+        const remainingCells = totalCells - (firstDay + daysInMonth);
+        for (let i = 0; i < remainingCells; i++) calendarHTML += '<div class="calendar-day-pro"></div>';
+        
+        const calendarDays = document.getElementById('calendar-days');
+        if (calendarDays) calendarDays.innerHTML = calendarHTML;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      updateCalendar();
+      setInterval(updateCalendar, 60000);
+      
+      // Music player (sama seperti aslinya)
+      const audioPlayer = document.getElementById('audio-player');
+      
+      const songs = [
+        { title: 'Lofi Study', artist: 'lofi boy', duration: 210, icon: 'fa-music', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+        { title: 'Jazz Night', artist: 'smooth jazz', duration: 255, icon: 'fa-guitar', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+        { title: 'Chill Beats', artist: 'chillhop', duration: 225, icon: 'fa-drum', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+      ];
+      
+      let currentSong = 0;
+      let isPlaying = false;
+      let progressInterval;
+      
+      const playBtn = document.getElementById('play-pause-compact');
+      const playIcon = document.getElementById('play-icon-compact');
+      const prevBtnMusic = document.getElementById('prev-song-compact');
+      const nextBtnMusic = document.getElementById('next-song-compact');
+      const progressFill = document.getElementById('progress-fill-compact');
+      const progressBar = document.getElementById('progress-bar-compact');
+      const currentTimeEl = document.getElementById('current-time-compact');
+      const durationEl = document.getElementById('duration-compact');
+      const volumeSlider = document.getElementById('volume-slider-compact');
+      const volumeFill = document.getElementById('volume-fill-compact');
+      const volumeIcon = document.getElementById('volume-icon-compact');
+      const playlistItems = document.querySelectorAll('.playlist-item-compact');
+      const currentTitle = document.getElementById('current-song-title-compact');
+      const currentArtist = document.getElementById('current-song-artist-compact');
+      const musicCover = document.getElementById('music-cover-compact');
+      
+      if (audioPlayer && playBtn && playIcon && prevBtnMusic && nextBtnMusic) {
+        
+        audioPlayer.volume = 0.7;
+        
+        function formatTime(seconds) {
+          if (isNaN(seconds)) return '0:00';
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        function loadSong(index) {
+          currentSong = index;
+          const song = songs[index];
+          
+          currentTitle.textContent = song.title;
+          currentArtist.textContent = song.artist;
+          durationEl.textContent = formatTime(song.duration);
+          if (musicCover) musicCover.innerHTML = `<i class="fas ${song.icon}"></i>`;
+          
+          audioPlayer.src = song.src;
+          audioPlayer.load();
+          
+          playlistItems.forEach((item, i) => {
+            if (i === index) {
+              item.classList.add('active-compact');
+            } else {
+              item.classList.remove('active-compact');
+            }
+          });
+          
+          if (progressFill) progressFill.style.width = '0%';
+          if (currentTimeEl) currentTimeEl.textContent = '0:00';
+        }
+        
+        function togglePlay() {
+          if (isPlaying) {
+            audioPlayer.pause();
+            clearInterval(progressInterval);
+            if (playIcon) playIcon.className = 'fas fa-play';
+          } else {
+            if (!audioPlayer.src) {
+              loadSong(currentSong);
+            }
+            
+            audioPlayer.play().catch(e => console.log('Gagal memutar audio:', e));
+            
+            progressInterval = setInterval(() => {
+              if (audioPlayer.duration) {
+                const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                if (progressFill) progressFill.style.width = progressPercent + '%';
+                if (currentTimeEl) currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                
+                if (audioPlayer.currentTime >= audioPlayer.duration - 0.5) {
+                  nextSong();
+                }
+              }
+            }, 100);
+            
+            if (playIcon) playIcon.className = 'fas fa-pause';
+          }
+          isPlaying = !isPlaying;
+        }
+        
+        function prevSong() {
+          let newIndex = currentSong - 1;
+          if (newIndex < 0) newIndex = songs.length - 1;
+          
+          if (isPlaying) {
+            audioPlayer.pause();
+            clearInterval(progressInterval);
+            isPlaying = false;
+            if (playIcon) playIcon.className = 'fas fa-play';
+          }
+          
+          loadSong(newIndex);
+        }
+        
+        function nextSong() {
+          let newIndex = currentSong + 1;
+          if (newIndex >= songs.length) newIndex = 0;
+          
+          if (isPlaying) {
+            audioPlayer.pause();
+            clearInterval(progressInterval);
+            isPlaying = false;
+            if (playIcon) playIcon.className = 'fas fa-play';
+          }
+          
+          loadSong(newIndex);
+        }
+        
+        if (playBtn) playBtn.addEventListener('click', togglePlay);
+        if (prevBtnMusic) prevBtnMusic.addEventListener('click', prevSong);
+        if (nextBtnMusic) nextBtnMusic.addEventListener('click', nextSong);
+        
+        if (progressBar) {
+          progressBar.addEventListener('click', (e) => {
+            if (!audioPlayer.duration) return;
+            
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const percent = clickX / width;
+            
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+            if (progressFill) progressFill.style.width = percent * 100 + '%';
+            if (currentTimeEl) currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+          });
+        }
+        
+        if (volumeSlider) {
+          volumeSlider.addEventListener('click', (e) => {
+            const rect = volumeSlider.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const percent = clickX / width;
+            
+            const vol = Math.max(0, Math.min(1, percent));
+            audioPlayer.volume = vol;
+            if (volumeFill) volumeFill.style.width = (vol * 100) + '%';
+            
+            if (volumeIcon) {
+              if (vol === 0) volumeIcon.className = 'fas fa-volume-off';
+              else if (vol < 0.5) volumeIcon.className = 'fas fa-volume-low';
+              else volumeIcon.className = 'fas fa-volume-high';
+            }
+          });
+        }
+        
+        playlistItems.forEach(item => {
+          item.addEventListener('click', () => {
+            const index = parseInt(item.dataset.index);
+            if (!isNaN(index) && index !== currentSong) {
+              if (isPlaying) {
+                audioPlayer.pause();
+                clearInterval(progressInterval);
+                isPlaying = false;
+                if (playIcon) playIcon.className = 'fas fa-play';
+              }
+              
+              loadSong(index);
+            }
+          });
+        });
+        
+        audioPlayer.addEventListener('loadedmetadata', () => {
+          if (durationEl) durationEl.textContent = formatTime(audioPlayer.duration);
+        });
+        
+        audioPlayer.addEventListener('ended', () => {
+          nextSong();
+        });
+        
+        loadSong(0);
+      }
+
+      goToSlide(0);
+      
+      window.addEventListener('resize', function() {
+        goToSlide(currentIndex);
+      });
+      
+    })();
+  </script>
+</body>
+</html>
